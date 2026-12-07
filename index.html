@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аксу: вторая жизнь</title>
+<meta name="description" content="Проект восстановления реки Аксу (область Жетісу): водоочистные электростанции ВОЭС, волновой фильтр, водоохранная зона.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#flight">Аксу</a>
+  <nav class="nav scroll" aria-label="Разделы">
+    <a href="#territory">Территория</a>
+    <a href="#problem">Проблема</a>
+    <a href="#solution">Решение</a>
+    <a href="#filter">Фильтр</a>
+    <a href="#voes">ВОЭС</a>
+    <a href="#before-after">До и после</a>
+    <a href="#stages">Этапы</a>
+    <a href="#future">Будущее</a>
+    <a href="#defense">Защита</a>
+    <a href="#sources">Источники</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- 1. Полёт от ледников до Балкаша -->
+<section class="flight" id="flight" aria-label="Полёт вдоль реки Аксу">
+  <div class="fly-stage" id="fly-stage">
+    <img class="fly-fallback" id="fly-fallback" src="assets/map-basin.jpg" alt="Спутниковый снимок бассейна реки Аксу от Жетысуского Алатау до озера Балкаш">
+    <canvas id="fly-canvas" aria-hidden="true"></canvas>
+    <div class="fly-labels" id="fly-labels" aria-hidden="true"></div>
+    <div class="fly-shade" aria-hidden="true"></div>
+    <div class="fly-profile" aria-hidden="true">
+      <div class="fly-profile-head"><span>Продольный профиль русла</span><b id="fly-readout">км 0 · 3110 м</b></div>
+      <svg id="fly-profile"></svg>
+    </div>
+    <p class="fly-status" id="fly-status">Загружаем рельеф…</p>
+  </div>
+  <div class="fly-steps">
+    <div class="step step-title">
+      <div class="card card-title">
+        <p class="kicker">СОР «Вторая жизнь территории», геоэкологическое проектирование</p>
+        <h1>Аксу: вторая жизнь реки</h1>
+        <p class="lead">Очищаем реку от тяжёлых металлов водоочистными электростанциями (ВОЭС). Река сама даёт им энергию. Металлы из воды идут в переработку и больше не попадают в Балкаш.</p>
+        <p class="team-line">Абзал, Кирилл, Тимур, Назар</p>
+        <p class="hint">Листайте вниз: пролетим вдоль реки от ледников до Балкаша</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="card">
+        <h2>Исток в ледниках</h2>
+        <p>Аксу начинается в ледниках Жетысуского (Джунгарского) Алатау на высоте 3700–3800 м. За первые 40 км русло падает почти на два километра: с 3100 до 1080 м.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="card">
+        <h2>Выход из гор, км 65</h2>
+        <p>У сёл Таусамалы и Жансугуров река выходит на равнину. Средний расход здесь около 11,2 м³/с, уклон ещё около 15 м на километр. Здесь встанет первая станция, ВОЭС-1.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="card">
+        <h2>Равнина и поля</h2>
+        <p>Ниже села Аксу уклон падает до 1–1,5 м на километр. Вдоль русла идут орошаемые поля: воду разбирают на полив, и в реке её становится меньше.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="card">
+        <h2>Матай, км 228</h2>
+        <p>У станции Матай стоит пост Казгидромета. В первом полугодии 2025 года вода здесь 3 класса, «умеренно загрязнённая»: магний 23,2 мг/дм³, медь 0,0032 мг/дм³.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="card">
+        <h2>Дельта и Балкаш</h2>
+        <p>Дальше русло уходит в пески и делится на рукава. Дельта выходит в залив Кукан озера Балкаш (341 м). Балкаш бессточный: всё, что приносят реки, остаётся в озере.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Территория -->
+<section class="band" id="territory">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">Участок: долина Аксу от выхода из гор до Балкаша</h2>
+      <p class="sub">Шаг 1 и 2. Реальная река в области Жетісу, Аксуский район. Граница участка проведена по водоохранной зоне: по правилам 2025 года это пойма плюс 500 м от каждого берега.</p>
+    </div>
+    <div class="terr">
+      <figure class="map-fig">
+        <div class="map-box" id="terr-map">
+          <img src="assets/map-basin.jpg" alt="Спутниковый снимок бассейна Аксу с границей участка проекта" width="1200" height="1298" loading="lazy">
+          <svg class="map-svg" id="terr-svg" viewBox="0 0 1200 1298" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Граница участка вдоль реки Аксу"></svg>
+          <div class="inset" id="inset" aria-label="Положение участка на карте Казахстана"></div>
+        </div>
+        <figcaption>
+          <span class="lg"><i class="sw sw-river"></i>русло Аксу (OpenStreetMap)</span>
+          <span class="lg"><i class="sw sw-delta"></i>рукава дельты, примерно</span>
+          <span class="lg"><i class="sw sw-area"></i>участок проекта</span>
+          <span class="lg"><i class="sw sw-post"></i>пост Казгидромета</span>
+          <span class="credit">Снимок: Sentinel-2 cloudless 2024, EOX</span>
+        </figcaption>
+      </figure>
+      <div class="terr-side">
+        <table class="passport">
+          <caption>Паспорт реки</caption>
+          <tbody>
+            <tr><th>Название</th><td>Аксу (каз. Ақсу, «белая вода»)</td></tr>
+            <tr><th>Где</th><td>Область Жетісу, Аксуский район. Течёт с Жетысуского Алатау в озеро Балкаш</td></tr>
+            <tr><th>Длина</th><td><span class="nw">около 316 км</span></td></tr>
+            <tr><th>Площадь бассейна</th><td><span class="nw">около 5040 км²</span></td></tr>
+            <tr><th>Средний расход</th><td><span class="nw">около 11,2 м³/с</span> у с. Жансугуров</td></tr>
+            <tr><th>Питание</th><td>Ледники, снег, дожди, подземные воды. Половодье с апреля по август</td></tr>
+            <tr><th>Минерализация</th><td><span class="nw">около 450 мг/л</span></td></tr>
+            <tr><th>Устье</th><td>Залив Кукан озера Балкаш, <span class="nw">341 м</span></td></tr>
+          </tbody>
+        </table>
+        <div class="area-box">
+          <p class="area-num"><b id="area-km2">≈ 250</b> км²</p>
+          <p>Площадь участка не меньше этой цифры. Считали так: <span id="area-calc">русло от Таусамалы (км 65) до конца на карте, около 205 км, плюс рукава дельты, около 45 км; ширина зоны 2 × 500 м</span>. Ширину поймы добавят изыскания, поэтому реальная площадь больше.</p>
+        </div>
+      </div>
+    </div>
+    <div class="photos">
+      <figure class="ph ph-wide"><img src="assets/photos/gorge-down.jpg" alt="Ущелье реки Аксу с высоты, вниз по течению" loading="lazy" width="1200" height="899"><figcaption>Ущелье Аксу, вид вниз по течению. Фото: Coopypasted, CC BY-SA 4.0</figcaption></figure>
+      <figure class="ph"><img src="assets/photos/gorge-up.jpg" alt="Ущелье реки Аксу с высоты, вверх по течению к горам" loading="lazy" width="900" height="981"><figcaption>Вверх по течению, к горам. Фото: Coopypasted, CC BY-SA 4.0</figcaption></figure>
+      <figure class="ph"><img src="assets/photos/glacier.jpg" alt="Ледник Жамбыла в Джунгарском Алатау" loading="lazy" width="1000" height="562"><figcaption>Ледник Жамбыла, Жетысуский Алатау: так выглядят верховья. Фото: On The Hidden Mountain, CC0</figcaption></figure>
+      <figure class="ph"><img src="assets/photos/alatau.jpg" alt="Снежный хребет Жетысуского Алатау над степью" loading="lazy" width="1000" height="750"><figcaption>Жетысуский Алатау, Жонгар-Алатауский нацпарк. Фото: Arba Travel, CC BY-SA 4.0</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Проблема -->
+<section class="band band-tint" id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">За год вода у Матая стала хуже: был 2 класс, стал 3</h2>
+      <p class="sub">Шаг 2. Данные государственного мониторинга Казгидромета, створ «река Аксу, ст. Матай». Других замеров по Аксу в открытом доступе мы не нашли.</p>
+    </div>
+    <div class="class-row">
+      <div class="cls">
+        <p class="cls-when">1 полугодие 2024</p>
+        <p class="cls-num c2">2 класс</p>
+        <p class="cls-why">Главный показатель: фосфор общий, 0,218 мг/дм³</p>
+      </div>
+      <div class="cls-arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h48m-10-9 10 9-10 9" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+      <div class="cls">
+        <p class="cls-when">1 полугодие 2025</p>
+        <p class="cls-num c3">3 класс</p>
+        <p class="cls-why">«Умеренно загрязнённая». Магний 23,2 мг/дм³ (выше фонового), медь 0,0032 мг/дм³</p>
+      </div>
+      <div class="cls cls-note">
+        <p>Медь по бюллетеню не выше фонового класса. Значит, часть меди природная: она вымывается из горных пород Алатау. Но Балкаш бессточный, и природная медь копится в нём так же, как и любая другая.</p>
+      </div>
+    </div>
+
+    <div class="two">
+      <div>
+        <h3 class="h3">Почему река пострадала</h3>
+        <ol class="causes">
+          <li><b>Забор воды на полив.</b> Вдоль Аксу орошаемые поля, они хорошо видны на снимке. Из-за орошения до Балкаша доходит мало воды, а в маловодной реке загрязнение меньше разбавляется.</li>
+          <li><b>Сток с полей, сёл и дорог.</b> С полей могут смываться удобрения и медные препараты от болезней растений, с улиц и трассы смывается грязь. Берега во многих местах голые, и задержать этот сток некому.</li>
+          <li><b>Паводки.</b> С апреля по август река несёт ил, песок, ветки и мусор. Металлы держатся на частицах ила и вместе с ним уходят вниз по течению.</li>
+          <li><b>Природный фон.</b> Горные породы Алатау сами отдают в воду медь и магний.</li>
+        </ol>
+        <p class="note">Сколько металла даёт каждый источник, на Аксу никто не измерял. Поэтому первый этап проекта: пробы по всей длине реки.</p>
+      </div>
+      <div>
+        <h3 class="h3">Два последствия</h3>
+        <div class="effect">
+          <h4>1. Вода стала опаснее для рыбы и людей</h4>
+          <p>Медь ядовита для рыб и водных беспозвоночных даже в малых количествах. Воду из реки берут на полив, поэтому металлы попадают и в почву: у Матая в почве в 2025 году свинца 8,49 мг/кг, это 0,27 ПДК, а марганца 243,2 мг/кг.</p>
+        </div>
+        <div class="effect">
+          <h4>2. Металлы копятся в иле и уходят в Балкаш</h4>
+          <p>В донных отложениях у Матая есть свинец, марганец, цинк, мышьяк и кадмий. Из Балкаша вода никуда не вытекает, поэтому металлы остаются в озере. У Бурлю-Тобе в иле озера в 2025 году свинца 11,01 мг/кг и мышьяка 15,52 мг/кг.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sed">
+      <div class="sed-head">
+        <h3 class="h3">Металлы в донных отложениях у ст. Матай, мг/кг</h3>
+        <p class="sub small">Металлы в иле есть каждый год. За год концентрации в иле снизились, а вода при этом ухудшилась. Возможно, часть металлов перешла из ила в воду или ушла ниже с паводком. Проверить это должен первый этап.</p>
+      </div>
+      <div class="sed-table scroll">
+        <table class="num-table" id="sed-table">
+          <thead><tr><th>Металл</th><th>2024</th><th>2025</th><th class="bar-col">Изменение</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Решение -->
+<section class="band" id="solution">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">Какой станет река: чистая вода, зелёные берега, металлы в переработке</h2>
+      <p class="sub">Шаг 3. Цель: вода у Матая стабильно 2 класса, а затем 1. Вдоль русла растёт тугайный лес, металлы из воды идут на продажу, а станции сами дают себе энергию. Ниже семь мероприятий и как каждое помогает.</p>
+    </div>
+    <div class="measures" id="measures"></div>
+    <div class="photos photos-4">
+      <figure class="ph"><img src="assets/photos/tugai.jpg" alt="Тугайный лес из тополя-туранги осенью на берегу реки" loading="lazy" width="1000" height="562"><figcaption>Тугайный лес: такой пояс нужен вдоль Аксу. Пример с Амударьи. Фото: My cardio, CC BY-SA 4.0</figcaption></figure>
+      <figure class="ph"><img src="assets/photos/resin.jpg" alt="Гранулы ионообменной смолы" loading="lazy" width="561" height="323"><figcaption>Ионообменная смола: гранулы забирают ионы металлов. Фото: Bugman, public domain</figcaption></figure>
+      <figure class="ph"><img src="assets/photos/ro.jpg" alt="Слои мембранного элемента обратного осмоса" loading="lazy" width="800" height="501"><figcaption>Мембрана обратного осмоса в разрезе. Фото: David Shankbone, CC BY 3.0</figcaption></figure>
+      <figure class="ph"><img src="assets/photos/matay.jpg" alt="Грузовой поезд на станции Матай" loading="lazy" width="900" height="600"><figcaption>Станция Матай на Турксибе: отсюда повезут слитки. Фото: Nikolai Bulykin, CC BY-SA 4.0</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Волновой фильтр -->
+<section class="band band-deep" id="filter">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">Волновой фильтр сам убирает мусор и сам меняет цилиндр</h2>
+      <p class="sub">Наша разработка. Это первая ступень каждой ВОЭС. Он работает циклами давления: всасывание и нагнетание сменяют друг друга, как волна. Насос крутит энергия той же реки.</p>
+    </div>
+    <div class="wf">
+      <div class="wf-pic">
+        <div class="wf-scroll"><svg id="wf-svg" viewBox="-60 0 820 430" role="img" aria-label="Схема волнового фильтра в разрезе, анимация работы"></svg></div>
+        <p class="wf-hint">Схему можно листать вбок</p>
+        <div class="wf-ctrl">
+          <button type="button" class="btn" id="wf-play" aria-pressed="true">Пауза</button>
+          <button type="button" class="btn btn-ghost" id="wf-swap">Показать смену цилиндра</button>
+          <span class="wf-fill">Заполнение цилиндра: <b id="wf-fill">0%</b></span>
+        </div>
+      </div>
+      <ol class="wf-steps" id="wf-steps">
+        <li data-ph="0"><h4>Всасывание</h4><p>Поршень плунжерного насоса идёт вниз, давление в камере падает. Входной обратный клапан открывается, и в фильтровой цилиндр заходит вода с мусором.</p></li>
+        <li data-ph="1"><h4>Нагнетание</h4><p>Поршень идёт вверх, давление растёт. Входной клапан закрывается, нагнетающий открывается и пропускает воду дальше. Фильтровая мембрана задерживает крупные куски.</p></li>
+        <li data-ph="2"><h4>Накопление</h4><p>Мусора всё больше, он давит на мембрану. Мембрана закреплена на пружинах у торца цилиндра: она сдвигается, и кулачок поднимает поплавок.</p></li>
+        <li data-ph="3"><h4>Смена цилиндра</h4><p>Лазерный датчик видит, что поплавок дошёл до отметки, и система меняет цилиндр. Заполненный уходит на разгрузку, пустой встаёт на его место.</p></li>
+      </ol>
+    </div>
+    <div class="parts">
+      <h3 class="h3">Из чего состоит</h3>
+      <ul class="parts-list">
+        <li><b>Гидравлическая камера</b>корпус, в котором меняется давление</li>
+        <li><b>Фильтровой цилиндр</b>сетчатый, собирает мусор, сменный</li>
+        <li><b>Фильтровая мембрана</b>на пружинах у торца цилиндра</li>
+        <li><b>Плунжерный насос</b>поршень и шатун создают цикл давления</li>
+        <li><b>Обратные клапаны</b>входной и нагнетающий, пускают воду только в одну сторону</li>
+        <li><b>Гидромотор</b>привод насоса от энергии реки</li>
+        <li><b>Поплавок, кулачок, лазерный датчик</b>следят за заполнением</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ВОЭС -->
+<section class="band" id="voes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">ВОЭС: станция чистит воду энергией самой реки</h2>
+      <p class="sub">Плотины нет. Часть воды уходит в обводной (деривационный) канал, набирает напор, крутит турбину и проходит очистку. Потом вода возвращается в реку, а остальной сток всё это время течёт по руслу.</p>
+    </div>
+    <div class="route" id="route"></div>
+    <div class="route-branch">
+      <div class="branch"><b>Ил, отработанные смолы, концентрат осмоса</b> → цех у ст. Матай: металлы выделяют электролизом и плавкой, слитки продают.</div>
+      <div class="branch branch-bad"><b>Остаток, который нельзя переработать</b> → полигон опасных отходов: дно из глины и плёнки, дренаж, контрольные скважины. Это не «закопать в землю», а изолированное хранилище.</div>
+    </div>
+
+    <div class="calc" id="calc">
+      <div class="calc-in">
+        <h3 class="h3">Сколько энергии даст станция</h3>
+        <p class="formula">P = ρ · g · Q · H · η</p>
+        <div class="presets" role="group" aria-label="Готовые варианты">
+          <button type="button" class="chip" data-q="2" data-h="18">ВОЭС-1 Таусамалы</button>
+          <button type="button" class="chip" data-q="2" data-h="4">ВОЭС-2 Аксу</button>
+          <button type="button" class="chip" data-q="2" data-h="2.5">ВОЭС-3 Матай</button>
+        </div>
+        <label class="rng" for="in-q"><span>Расход в канал Q</span><b id="out-q">2,0 м³/с</b></label>
+        <input type="range" id="in-q" min="0.5" max="4" step="0.1" value="2">
+        <p class="small muted" id="q-share">Это 18% среднего расхода Аксу (11,2 м³/с). Остальное течёт по руслу.</p>
+        <label class="rng" for="in-h"><span>Напор H</span><b id="out-h">18 м</b></label>
+        <input type="range" id="in-h" min="1" max="30" step="0.5" value="18">
+        <p class="small muted">ρ = 1000 кг/м³, g = 9,81 м/с², КПД η = 0,8 (обычный для малых турбин).</p>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <p class="big"><b id="out-p">283</b> кВт</p>
+        <p class="muted" id="out-day">≈ 6 790 кВт·ч в сутки</p>
+        <div class="bal">
+          <div class="bal-row"><span>Базовая очистка всей воды из канала</span><span class="bal-bar"><i id="bar-base"></i></span><b id="out-base">144 кВт</b></div>
+          <div class="bal-row"><span>Остаток на обратный осмос</span><span class="bal-bar"><i id="bar-ro" class="ro"></i></span><b id="out-ro">139 кВт</b></div>
+        </div>
+        <p class="verdict" id="out-verdict">Хватает на базовую очистку и на осмос для 5% воды.</p>
+        <details class="how">
+          <summary>Откуда эти оценки</summary>
+          <p>Энергия на очистку равна давлению, которое нужно, чтобы продавить воду через фильтр. Базовые ступени (волновой фильтр, отстойник, уголь, смолы) теряют около 5 м напора: это примерно 0,02 кВт·ч на 1 м³. Обратному осмосу для пресной речной воды нужно около 10 атмосфер, это примерно 0,4 кВт·ч на 1 м³. КПД насосов взяли 0,7. Числа приблизительные, их уточнит пилотная станция.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. До и после -->
+<section class="band band-tint" id="before-after">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">До и после: площадка ВОЭС-1 у Таусамалы</h2>
+      <p class="sub">Шаг 4. Тяните белую ручку по снимку или нажмите кнопку. Снимок Sentinel-2, разрешение 10 м.</p>
+      <div class="seg" role="group" aria-label="Показать">
+        <button type="button" data-ba="100">Сейчас</button>
+        <button type="button" data-ba="50">Сравнить</button>
+        <button type="button" data-ba="0">После</button>
+      </div>
+    </div>
+    <div class="ba">
+      <div class="ba-box" id="ba-box">
+        <img src="assets/map-site.jpg" alt="Спутниковый снимок выхода Аксу из гор у Таусамалы и Жансугурова" width="1200" height="950" loading="lazy">
+        <svg class="map-svg" id="ba-before" viewBox="0 0 1200 950" aria-label="Состояние сейчас"></svg>
+        <div class="ba-after" id="ba-after">
+          <img src="assets/map-site.jpg" alt="" width="1200" height="950" loading="lazy">
+          <svg class="map-svg" id="ba-after-svg" viewBox="0 0 1200 950" aria-label="После восстановления"></svg>
+        </div>
+        <div class="ba-handle" id="ba-handle" aria-hidden="true"><span>До</span><span>После</span></div>
+        <input type="range" id="ba-range" class="ba-range" min="0" max="100" value="50" aria-label="Сравнение до и после">
+      </div>
+      <div class="legend" id="ba-legend">
+        <h3 class="h3">Условные обозначения</h3>
+        <p class="lg-group">Сейчас</p>
+        <ul>
+          <li><i class="sym sym-src"></i>источник загрязнения</li>
+          <li><i class="sym sym-bare"></i>голый берег</li>
+        </ul>
+        <p class="lg-group">После</p>
+        <ul>
+          <li><i class="sym sym-voes"></i>ВОЭС-1: фильтры, турбина, очистка</li>
+          <li><i class="sym sym-canal"></i>деривационный канал, около 1,4 км</li>
+          <li><i class="sym sym-intake"></i>водозабор с рыбозащитной сеткой</li>
+          <li><i class="sym sym-belt"></i>водоохранная полоса с тугайными посадками</li>
+          <li><i class="sym sym-zone"></i>граница водоохранной зоны (пойма + 500 м)</li>
+          <li><i class="sym sym-sensor"></i>датчики качества воды</li>
+          <li><i class="sym sym-pad"></i>площадка для заполненных цилиндров</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-head sec-head-2">
+      <h3 class="h3">Вся река: где встанут станции и другие объекты</h3>
+      <div class="seg" role="tablist" aria-label="Режим карты">
+        <button type="button" role="tab" id="bm-before" aria-selected="false">Сейчас</button>
+        <button type="button" role="tab" id="bm-after" aria-selected="true">После</button>
+      </div>
+    </div>
+    <div class="basin">
+      <div class="map-box map-box-basin">
+        <img src="assets/map-basin.jpg" alt="Спутниковый снимок бассейна Аксу с зонами проекта" width="1200" height="1298" loading="lazy">
+        <svg class="map-svg" id="basin-svg" viewBox="0 0 1200 1298" aria-label="Зоны проекта на всей реке"></svg>
+      </div>
+      <div class="why">
+        <div class="legend legend-basin" id="basin-legend"></div>
+        <div class="why-card">
+          <h4>Почему ВОЭС-1 у Таусамалы</h4>
+          <p>Здесь река только вышла из гор, и уклон ещё около 15 м на километр. Канал длиной 1,4 км даёт напор около 18 м, и станция получает больше всего энергии на реке. Её излишек питает низконапорные ВОЭС-2 и ВОЭС-3. Станция стоит ниже трассы и посёлка, рядом дорога для подвоза, а поля и арыки получают уже очищенную воду.</p>
+        </div>
+        <div class="why-card">
+          <h4>Почему цех у Матая, а полигон в стороне</h4>
+          <p>Матай стоит на Турксибе, поэтому слитки металлов отсюда проще всего вывозить по железной дороге. Полигон для отходов, которые нельзя переработать, ставим в степи далеко от реки и сёл: за водоохранной зоной, на возвышенном месте, где не бывает паводков. Точное место выберут по грунтам и глубине грунтовых вод.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Этапы и показатели -->
+<section class="band" id="stages">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">Порядок работ: сначала узнать источники, потом строить</h2>
+      <p class="sub">Шаг 5. Если сразу поставить фильтры, они будут лечить следствие. Поэтому порядок такой.</p>
+    </div>
+    <ol class="timeline" id="timeline"></ol>
+
+    <h3 class="h3 mt">Как поймём, что реке стало лучше</h3>
+    <div class="kpis">
+      <div class="kpi">
+        <p class="kpi-name">Показатель 1. Класс качества воды у ст. Матай</p>
+        <div class="kpi-scale" aria-hidden="true">
+          <span class="k k1">1</span><span class="k k2">2</span><span class="k k3 now">3</span><span class="k k4">4</span><span class="k k5">5</span>
+        </div>
+        <p><b>Сейчас: 3 класс</b> (1 полугодие 2025, магний 23,2 мг/дм³, медь 0,0032 мг/дм³). <b>Цель:</b> вернуться ко 2 классу, как в 2024 году, затем 1 класс. Магний и медь должны снижаться каждый год.</p>
+        <p class="small muted">Измеряет Казгидромет, данные выходят в бюллетенях раз в полгода.</p>
+      </div>
+      <div class="kpi">
+        <p class="kpi-name">Показатель 2. Металлы в донных отложениях у ст. Матай, мг/кг</p>
+        <div class="kpi-vals" id="kpi-sed"></div>
+        <p><b>Сейчас</b> (1 полугодие 2025): свинец 6,79, марганец 166,2, цинк 1,83, медь 0,15. <b>Цель:</b> снижение год к году, без скачков вверх.</p>
+        <p class="small muted">Ил копит металлы годами, поэтому он показывает, сколько их реально проходит по реке.</p>
+      </div>
+      <div class="kpi kpi-3">
+        <p class="kpi-name">Дополнительно. Площадь деревьев и кустарников в водоохранной зоне, га</p>
+        <p>Исходной цифры нет, мы её не придумываем: её измерят по спутниковым снимкам на первом этапе. <b>Цель:</b> площадь растёт каждый год.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Будущее -->
+<section class="band band-deep" id="future">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">Когда Аксу очистится: ГЭС, Каратал и ВОЭС на других реках</h2>
+    </div>
+    <div class="future">
+      <div class="fut">
+        <h4>Аксу: из ВОЭС в ГЭС</h4>
+        <p>Когда вода три года подряд держится в 1–2 классе, фильтры снимаем. Каналы и турбины остаются и работают как малые ГЭС.</p>
+      </div>
+      <div class="fut">
+        <h4>Следующая река: Каратал</h4>
+        <p>По тем же бюллетеням свинца в иле Каратала в 2025 году 55–71 мг/кг, в 8–10 раз больше, чем у Аксу.</p>
+        <div class="pb" id="pb-chart"></div>
+      </div>
+      <div class="fut">
+        <h4>ГЭС в ВОЭС</h4>
+        <p>На уже построенные ГЭС можно поставить волновые фильтры и модули очистки на водозаборе. Турбина есть, остаётся добавить очистку.</p>
+      </div>
+      <div class="fut">
+        <h4>По всему миру</h4>
+        <p>Модули ВОЭС одинаковые, их можно ставить на реки ниже рудников и промзон в любой стране.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Защита -->
+<section class="band" id="defense">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">Защита проекта</h2>
+      <p class="sub">Шаг 6. Один общий проект. Каждый участник рассказывает, что сделал, обосновывает одно решение и отвечает на вопрос.</p>
+    </div>
+    <div class="team">
+      <div class="person"><span class="ava">А</span><b>Абзал</b></div>
+      <div class="person"><span class="ava">К</span><b>Кирилл</b></div>
+      <div class="person"><span class="ava">Т</span><b>Тимур</b></div>
+      <div class="person"><span class="ava">Н</span><b>Назар</b></div>
+    </div>
+    <h3 class="h3 mt">Вопросы, которые могут задать</h3>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<!-- 11. Источники -->
+<section class="band band-tint" id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h">Источники данных и снимков</h2>
+    </div>
+    <ol class="src" id="src"></ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><b>Аксу: вторая жизнь реки.</b> Групповой проект, 10–11 класс, раздел «Основы геоэкологических исследований».</p>
+    <p>Абзал, Кирилл, Тимур, Назар, 2026</p>
+    <a href="#flight" class="btn btn-ghost">Наверх, к полёту</a>
+  </div>
+</footer>
+
+<script src="assets/geo.js" defer></script>
+<script src="assets/terrain.js" defer></script>
+<script src="assets/tex-lo.js" defer></script>
+<script src="assets/maps.js" defer></script>
+<script src="assets/flight.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
